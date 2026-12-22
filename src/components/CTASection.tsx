@@ -1,13 +1,13 @@
 import { externalLinks, site } from '@/config/site'
+import { ContactLinks } from './ContactLinks'
 import { TrustBadges } from './TrustBadges'
 import { ArrowRightIcon, WhatsAppIcon } from './icons'
 
 /**
- * Segunda tela: um bloco só, com a ação na frente. O convite e o botão vêm
- * primeiro — quem rolou até aqui já viu o vídeo e não precisa de mais um texto
- * antes de poder agir; a descrição e os selos ficam logo abaixo, para quem ainda
- * quer confirmar. Nada aqui compete com o CTA: ele é o único link de ação da
- * página.
+ * Segunda tela: a ação principal na frente, os outros canais logo abaixo. O
+ * convite para o grupo é o único botão cheio e o único com halo; atendimento,
+ * site e aplicativo são cartões discretos (`ContactLinks`), para não competir
+ * com ele. A descrição e os selos fecham, para quem ainda quer confirmar.
  */
 export function CTASection() {
   return (
@@ -22,32 +22,32 @@ export function CTASection() {
         Comece agora
       </h2>
 
-      {/* Único CTA da página. O verde é o do WhatsApp (identidade da plataforma,
-          não da marca), e o alvo passa de 60px de altura em qualquer tela.
-          `cta-pulse` põe um halo lento em volta — é o que puxa o olho para cá
-          quando a segunda tela entra; some no hover, onde o próprio botão já
-          responde, e no `prefers-reduced-motion`.
+      {/* CTA principal. O verde é o do WhatsApp (identidade da plataforma, não da
+          marca). `cta-pulse` põe um halo lento em volta, que some no hover e no
+          `prefers-reduced-motion`.
 
-          O rótulo é longo e quebra em duas linhas em qualquer tela. Daí o
-          `text-center` e o `leading-tight` no rótulo — sem eles a segunda linha
-          encostava na primeira e o texto ficava encostado à esquerda, porque
-          quem cresce até a borda é o próprio `span` —, o `text-balance`, que
-          divide as linhas em tamanhos parecidos em vez de deixar uma palavra
-          sozinha embaixo, e o `py-3`, que mantém o respiro vertical quando o
-          texto passa da altura mínima. */}
+          O rótulo cabe em uma linha a partir de 360px: a fonte acompanha a
+          largura da tela e a seta só entra no `sm`, onde sobra espaço. Abaixo
+          disso, `text-balance` divide em duas linhas parecidas em vez de deixar
+          uma palavra sozinha embaixo. */}
       <a
         href={externalLinks.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Clique para receber o guia e o convite para o grupo no WhatsApp"
-        className="cta-pulse group mt-7 flex min-h-[3.75rem] w-full max-w-[27rem] items-center justify-center gap-2.5 rounded-2xl bg-whats px-5 py-3 text-white transition duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-visible:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface active:translate-y-0 active:scale-[0.98] sm:mt-8 sm:min-h-[4rem]"
+        className="cta-pulse group mt-7 flex min-h-[3.75rem] w-full max-w-[27rem] items-center justify-center gap-2 rounded-2xl bg-whats px-3 py-3 text-white transition duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-visible:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface active:translate-y-0 active:scale-[0.98] sm:mt-8 sm:gap-2.5 sm:px-5 sm:min-h-[4rem]"
       >
         <WhatsAppIcon className="size-6 shrink-0" />
-        <span className="font-display text-base font-bold leading-tight text-center text-balance sm:text-lg">
-          Clique para receber o guia e o convite para o grupo
+        <span className="font-display text-[clamp(0.875rem,4.1vw,1.0625rem)] font-bold leading-tight tracking-[-0.01em] text-center text-balance sm:text-lg">
+          Quero participar do grupo ao vivo
         </span>
-        <ArrowRightIcon className="size-[18px] shrink-0 opacity-80 transition-transform duration-200 group-hover:translate-x-0.5" />
+        <ArrowRightIcon className="hidden size-[18px] shrink-0 opacity-80 transition-transform duration-200 group-hover:translate-x-0.5 sm:block" />
       </a>
+
+      <p className="mt-4 max-w-[27rem] text-center text-sm leading-relaxed text-ink text-balance sm:text-[0.9375rem]">
+        Toque para pedir seu convite ao atendimento e acompanhe as compras nas lojas em tempo real.
+      </p>
+
+      <ContactLinks className="mt-9 sm:mt-10" />
 
       <p className="mt-11 max-w-[32ch] text-center text-[0.9375rem] leading-relaxed text-ink-muted text-pretty sm:mt-14 sm:max-w-[46ch] sm:text-lg">
         A {site.name} facilita suas compras nos EUA e envia direto para sua casa. Facilidade e

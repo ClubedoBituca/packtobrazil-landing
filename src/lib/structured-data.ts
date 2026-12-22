@@ -97,6 +97,11 @@ export function buildStructuredData() {
           })),
           {
             '@type': 'ServiceChannel',
+            name: 'Site de compras Pack to Brazil',
+            serviceUrl: externalLinks.shop,
+          },
+          {
+            '@type': 'ServiceChannel',
             name: 'Atendimento por WhatsApp',
             serviceUrl: externalLinks.whatsapp,
           },

@@ -38,7 +38,9 @@ export const externalLinks = {
   appStoreIos: 'https://apps.apple.com/br/app/pack-to-brazil/id6749604073',
   /** Google Play (Android). */
   appStoreAndroid: 'https://play.google.com/store/apps/details?id=com.company.packtobr',
-  /** Conversa no WhatsApp — destino do CTA e canal de atendimento. */
+  /** Site de compras — grupos abertos e carrinho. */
+  shop: 'https://packtobrazil.boxcontrol.com.br',
+  /** Conversa no WhatsApp — destino do CTA e do cartão de atendimento. */
   whatsapp: 'https://wa.me/message/XY3BYEOJBMRGO1',
   /** Perfil oficial — usado no rodapé e no `sameAs` do JSON-LD. */
   instagram: 'https://www.instagram.com/packtobrazil',

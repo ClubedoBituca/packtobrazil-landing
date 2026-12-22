@@ -20,10 +20,10 @@ Tudo que muda com frequência está em [`src/config/site.ts`](src/config/site.ts
 |---|---|
 | `video.url` | `/como-funciona.mp4`, servido pelo próprio domínio — a página não pede nada a terceiros em momento nenhum. O vídeo começa sozinho e mudo; o clique devolve o som. Vazio → a seção cai no card estático. Ver "Trocando o vídeo". |
 | `video.orientation` | `'vertical'` → moldura 9:16 dimensionada pela altura da tela (`.hero-video` em `globals.css`); `'wide'` → 16:9 na largura do conteúdo. |
-| `externalLinks.liveGroup` | Único botão de comando da página: "Participe da nossa comunidade" → convite do grupo no WhatsApp. |
-| `externalLinks.appStoreIos` | Loja iOS. Não aparece na página: alimenta o `sameAs` e o `MobileApplication` do JSON-LD e o `/llms.txt`. |
-| `externalLinks.appStoreAndroid` | Idem, para Android. |
-| `externalLinks.support` | Atendimento individual no WhatsApp. Não aparece na página: só no JSON-LD e no `/llms.txt`. |
+| `externalLinks.whatsapp` | WhatsApp: botão principal "Quero participar do grupo ao vivo" e cartão "Falar com nosso atendimento". Também no JSON-LD e no `/llms.txt`. |
+| `externalLinks.shop` | Site de compras: cartão "Conheça nosso site", JSON-LD e `/llms.txt`. |
+| `externalLinks.appStoreIos` | Loja iOS: botão "iPhone" do cartão do aplicativo. Também alimenta o `sameAs` e o `MobileApplication` do JSON-LD e o `/llms.txt`. |
+| `externalLinks.appStoreAndroid` | Idem, para o botão "Android". |
 | `externalLinks.instagram` | Perfil oficial: link do rodapé e `sameAs` do JSON-LD. Não é botão de comando. |
 | `NEXT_PUBLIC_SITE_URL` | Domínio de produção, usado em `metadataBase`, no Open Graph, no `robots.txt`, no `sitemap.xml` e no JSON-LD. Fallback: `https://packtobrazil.com`. **Também controla a indexação** — ver Deploy. |
 
@@ -37,7 +37,7 @@ src/app/sitemap.ts        sitemap.xml
 src/app/manifest.ts       manifest.webmanifest
 src/app/llms.txt/         resumo do site em texto puro, para agentes
 src/app/llms-full.txt/    guia de importação completo, para agentes
-src/components/           Hero, VideoFrame, Separator, CTASection, Logo, ThemeToggle, ShippingRoute, VideoPlayer, Footer
+src/components/           Hero, VideoFrame, Separator, CTASection, ContactLinks, Logo, ThemeToggle, ShippingRoute, VideoPlayer, Footer
 src/config/site.ts        textos institucionais, links externos e vídeo
 src/content/              guia de importação (fonte do llms.txt e do JSON-LD)
 src/lib/                  contrato do tema, JSON-LD e arquivos llms.txt
@@ -50,7 +50,7 @@ identidadevisual.md       paleta, frases e links de origem da marca
 
 Todos os componentes são Server Components, exceto dois `'use client'`: `VideoPlayer.tsx`, que controla o autoplay mudo e a passagem para o som, e `ThemeToggle.tsx`, que precisa de `localStorage` e de um handler de clique.
 
-A página é composta por duas telas e um separador: `Hero` (logo, headline e vídeo) ocupa uma tela de celular inteira, `Separator` reusa a rota tracejada do `ShippingRoute`, onde o pacote viaja de um pino ao outro e é entregue, para marcar a virada, e `CTASection` fecha com "Comece agora", o botão do WhatsApp e, abaixo dele, a descrição e os selos. Quem faz a primeira tela caber é `.hero-video` (`globals.css`): a largura do quadro 9:16 é calculada a partir da altura disponível, então em celular baixo o vídeo encolhe em vez de empurrar a headline para fora.
+A página é composta por duas telas e um separador: `Hero` (logo, headline e vídeo) ocupa uma tela de celular inteira, `Separator` reusa a rota tracejada do `ShippingRoute`, onde o pacote viaja de um pino ao outro e é entregue, para marcar a virada, e `CTASection` fecha com "Comece agora", o botão do grupo ao vivo, os cartões de atendimento, site e aplicativo (`ContactLinks`) e, por fim, a descrição e os selos. Quem faz a primeira tela caber é `.hero-video` (`globals.css`): a largura do quadro 9:16 é calculada a partir da altura disponível, então em celular baixo o vídeo encolhe em vez de empurrar a headline para fora.
 
 Logo e headline andam lado a lado em qualquer largura: empilhados no celular, os dois custavam a altura do logo mais o intervalo, e essa altura vale mais no vídeo. O que muda por breakpoint é o resto — no celular o selo EUA → Brasil não aparece, e a partir de `lg` ele abre a página centralizado no topo enquanto a linha do logo com a headline ocupa uma coluna larga contra a do vídeo.
 

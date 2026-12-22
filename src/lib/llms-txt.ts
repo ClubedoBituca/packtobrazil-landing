@@ -18,6 +18,7 @@ import {
 const channels = [
   externalLinks.appStoreIos && `- [Aplicativo iOS](${externalLinks.appStoreIos})`,
   externalLinks.appStoreAndroid && `- [Aplicativo Android](${externalLinks.appStoreAndroid})`,
+  `- [Site de compras](${externalLinks.shop})`,
   `- [WhatsApp](${externalLinks.whatsapp}) — atendimento e comunidade`,
   `- [Instagram ${site.instagramHandle}](${externalLinks.instagram})`,
 ].filter(Boolean) as string[]
